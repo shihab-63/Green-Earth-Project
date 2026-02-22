@@ -74,7 +74,7 @@ const displayAllPlants = (plants) => {
                   <h2 class="text-lg font-bold">৳<span>${plant.price}</span></h2>
                 </div>
 
-                <button class="mt-4 active:scale-95 add-to-cart-btn w-full bg-[#15803D] text-white py-2 rounded-3xl cursor-pointer">Add to Cart</button>
+                <button onclick="addToCart('${plant.name}', ${plant.price})" class="mt-4 active:scale-95 add-to-cart-btn w-full bg-[#15803D] text-white py-2 rounded-3xl cursor-pointer">Add to Cart</button>
               </div>
             </div>
           </div>
@@ -164,3 +164,35 @@ const displayPlantsByCategorie = (plants) => {
 
 loadCategories();
 loadAllPlants();
+
+let total = 0;
+//! AddToCart Function Here
+const addToCart = (name, price) => {
+  const cartContainer = document.getElementById("price-cards-container");
+
+  cartContainer.innerHTML += `
+      <div class="flex justify-between items-center bg-[#F4FBF6] my-3 p-4 mb-3 rounded-xl">
+          <div>
+              <h2 class="text-[#1F2937] text-lg font-bold">${name}</h2>
+              <p class="text-gray-400 text-sm mt-1">৳ ${price} x 1</p>
+          </div>
+          <button onclick="removeBtn(this, ${price})" class="text-gray-400 hover:text-red-500 text-2xl font-bold cursor-pointer">✕</button>
+      </div>
+  `;
+
+  total = total + price;
+  document.getElementById("total-price").innerText = total;
+
+  document.getElementById("total-price-container").classList.remove("hidden");
+};
+
+const removeBtn = (buttonElement, price) => {
+  buttonElement.parentNode.remove();
+
+  total = total - price;
+  document.getElementById("total-price").innerText = total;
+
+  if (total === 0) {
+    document.getElementById("total-price-container").classList.add("hidden");
+  }
+};
